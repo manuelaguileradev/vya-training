@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+/* Tokens de diseño: Tailwind v4 genera clases a partir de estas variables
+   (bg-ink, text-neon, font-display, etc.). */
+@theme {
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #141414;
+  --color-line: #262626;
+  --color-neon: #ff2d95;
+  --color-neon-deep: #e0218a;
+
+  --font-display: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --shadow-glow: 0 0 24px rgb(255 45 149 / 0.45);
+  --shadow-glow-sm: 0 0 12px rgb(255 45 149 / 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Deja espacio para el header fijo al saltar a una sección. */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-ink font-sans text-neutral-200 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-neon;
+  }
+}
+
+@layer components {
+  .section {
+    @apply mx-auto max-w-6xl px-5 py-20 md:py-28;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold tracking-[0.2em] text-neon uppercase;
+  }
+
+  .heading {
+    @apply font-display text-5xl leading-[0.95] tracking-wide text-white md:text-6xl;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 18px rgb(255 45 149 / 0.6);
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-ink-soft p-6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
