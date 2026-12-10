@@ -12,10 +12,10 @@ function Panel({ division }: { division: Division }) {
   return (
     <Link
       to={division.ruta}
-      className={`group relative isolate flex flex-col justify-end overflow-hidden p-5 outline-offset-[-4px] md:p-8 ${
+      className={`group relative isolate flex flex-col items-center justify-end overflow-hidden p-5 text-center outline-offset-[-4px] md:p-8 ${
         principal
           ? // En celular ocupa todo el ancho y va primero; en escritorio regresa al centro.
-            'order-first col-span-2 items-center border-b border-neon/60 bg-neon/10 text-center shadow-glow md:order-none md:col-span-1 md:border-x md:border-b-0'
+            'order-first col-span-2 border-b border-neon/60 bg-neon/10 shadow-glow md:order-none md:col-span-1 md:border-x md:border-b-0'
           : // El espacio extra abajo evita que el botón flotante de WhatsApp tape el enlace en celular.
             'bg-ink-soft pb-22'
       }`}
@@ -27,7 +27,7 @@ function Panel({ division }: { division: Division }) {
         className={`absolute inset-0 bg-gradient-to-t to-transparent ${principal ? 'from-ink/90 via-ink/50' : 'from-ink via-ink/70'}`}
       />
 
-      <div className={`relative flex flex-col ${principal ? 'items-center' : 'items-start'}`}>
+      <div className="relative flex flex-col items-center">
         <Logo
           division={division.id}
           className={
@@ -48,7 +48,7 @@ function Panel({ division }: { division: Division }) {
         >
           {division.nombre}
         </h2>
-        <p className={`mt-2 text-neutral-300 ${principal ? 'md:text-lg' : 'text-sm md:text-base'}`}>
+        <p className={`mt-2 text-balance text-neutral-300 ${principal ? 'md:text-lg' : 'text-sm md:text-base'}`}>
           {division.descripcion}
         </p>
         <span

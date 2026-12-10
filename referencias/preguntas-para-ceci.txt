@@ -169,7 +169,7 @@ Las fotos y los logos mándamelos directo a mí. Si puedes, por WhatsApp envíal
 
 ======== PÁGINA DE INICIO ========
 
-Abre el sitio aquí: [PEGAR ENLACE]
+Abre el sitio aquí: https://vya-training.netlify.app/
 
 Míralo mientras hablas y ve bajando poco a poco. De cada parte, di: "se queda", "se queda pero más corta", "se va a la página de su división" o "se quita". Y cuéntame por qué, o qué le cambiarías.
 
