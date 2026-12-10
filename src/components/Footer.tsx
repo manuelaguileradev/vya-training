@@ -1,16 +1,19 @@
+import { Link } from 'react-router'
 import { avales, formatoTelefono, navegacion, negocio } from '../data/vya'
+import { useDivisionActual } from '../hooks/useDivisionActual'
 import { FacebookIcon, InstagramIcon } from './Icons'
 import Logo from './Logo'
 
 export default function Footer() {
   const { redes, whatsapp } = negocio
+  const division = useDivisionActual()
 
   return (
     <footer className="border-t border-line bg-ink-soft">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-3">
-            <Logo className="h-14 w-14" />
+            <Logo division={division.id} className="h-16 w-16" />
             <div>
               <p className="font-display text-2xl tracking-wide text-white">{negocio.nombre}</p>
               <p className="text-xs text-neutral-400">{negocio.subtitulo}</p>
@@ -22,13 +25,13 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Pie de página">
-          <p className="font-display text-xl tracking-wide text-white">Secciones</p>
+          <p className="font-display text-xl tracking-wide text-white">Páginas</p>
           <ul className="mt-3 space-y-2 text-sm">
             {navegacion.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="hover:text-neon">
+              <li key={item.ruta}>
+                <Link to={item.ruta} className="hover:text-neon">
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

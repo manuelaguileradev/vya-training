@@ -1,10 +1,13 @@
-import { mensajes, negocio, whatsappLink } from '../data/vya'
+import { whatsappLink } from '../data/vya'
+import { useDivisionActual } from '../hooks/useDivisionActual'
 import { WhatsAppIcon } from './Icons'
 
 export default function WhatsAppFlotante() {
+  const division = useDivisionActual()
+
   return (
     <a
-      href={whatsappLink(negocio.whatsapp.cursos, mensajes.cursos)}
+      href={whatsappLink(division.whatsapp, division.mensaje)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"

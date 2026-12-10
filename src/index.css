@@ -32,6 +32,20 @@
   }
 }
 
+/* Barras de ecualizador del panel de VYA Training */
+@theme {
+  --animate-ecualizador: ecualizador 1.6s ease-in-out infinite alternate;
+
+  @keyframes ecualizador {
+    from {
+      transform: scaleY(0.35);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+}
+
 @layer components {
   .section {
     @apply mx-auto max-w-6xl px-5 py-20 md:py-28;

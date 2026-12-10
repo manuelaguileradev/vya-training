@@ -1,0 +1,190 @@
+======== PEGA ESTO EN GEMINI ANTES DE COMENZAR A HABLAR ========
+
+Soy la dueña de VYA, una empresa de audio en Xalapa, Veracruz, con tres divisiones: VYA Training (escuela), VYA Show (renta de equipo) y VYA Shop (venta de equipo). Te voy a dictar por voz información de mi empresa para mi sitio web. Tu trabajo es transcribir y ordenar lo que te diga.
+
+Al empezar cada audio te diré de qué división y de qué tema voy a hablar. Tengo una lista de preguntas como guía, pero no te las voy a leer: solo te voy a platicar.
+
+Reglas:
+- Mientras yo esté hablando, contesta solo "ok". No me des consejos, no me hagas preguntas y no redactes textos de publicidad.
+- Cuando diga "ya terminé este tema", entrégame todo lo que dije sobre él, ordenado por subtemas.
+- No resumas ni quites detalles. Solo elimina muletillas y repeticiones.
+- No inventes ni completes nada. Si algo que dije no quedó claro, escribe [DUDA] y explica qué falta.
+- Copia con exactitud precios, fechas, duraciones, teléfonos, marcas, modelos y nombres de certificaciones. Si no estás seguro de haber entendido un nombre o un número, márcalo con [REVISAR].
+- Si digo que algo está pendiente, escribe [PENDIENTE].
+- Si digo que algo no se debe publicar, escribe [NO PUBLICAR].
+- Al final de cada entrega, hazme una lista de todo lo marcado con [DUDA] y [REVISAR], para que te lo aclare.
+
+
+======== GUÍA DE PREGUNTAS PARA PLATICAR SOBRE VYA ========
+
+Cómo usar esta guía (después de pegar el mensaje inicial en Gemini):
+
+- Cada vez que inicies un audio nuevo, menciona primero de qué vas a hablar. Por ejemplo: "Ok, ahora te voy a platicar sobre VYA Training, y en particular sobre la escuela".
+- No necesitas leer las preguntas en voz alta. Solo platícale y úsalas como guía.
+- Contesta con frases completas, porque Gemini no ve la pregunta. En lugar de "sí, es correcta", di "la inscripción cuesta 2,000 pesos".
+- Si alguna pregunta no te parece importante, o es información que no te interesa tener en el sitio web, omítela.
+- Cuando termines un tema, di "ya terminé este tema". Gemini te va a entregar el texto ordenado: cópialo y mándamelo.
+
+
+======== VYA TRAINING ========
+
+--- La escuela ---
+1. ¿Cómo le explicarías a alguien qué es VYA Training? ¿Cómo empezó y desde cuándo existe?
+2. ¿Qué la hace diferente de otras escuelas o de aprender con videos en internet?
+3. ¿Para quién es? ¿Hay edad mínima, estudios previos o conocimientos que se necesiten?
+
+--- Qué se puede estudiar ---
+4. Dime todos los cursos y programas que ofreces hoy, con el nombre exacto que quieres que aparezca en el sitio.
+5. De cada uno (ingeniería en audio, producción musical y producción de música electrónica), ¿qué es exactamente: curso, diplomado, certificación, carrera técnica u otra cosa?
+6. El "Curso Profesional de Audio" de 3 módulos que aparece en tus publicaciones, ¿es el mismo que el de ingeniería en audio o son distintos?
+
+--- Contesta estas por cada curso, uno por uno ---
+7. ¿Qué aprende el alumno y qué va a saber hacer al terminar?
+8. ¿Qué temas o módulos tiene? ¿Se pueden tomar por separado o van en orden?
+9. ¿Cuánto dura en meses y en horas? ¿Cuántas horas son de práctica?
+10. ¿Qué días y en qué horarios se da? ¿Es presencial, en línea o mixto?
+11. ¿Cuánto cuestan la inscripción y la mensualidad? ¿Hay otros pagos, como materiales, examen o certificado?
+12. ¿Cada cuándo se abren grupos y cuándo empieza el próximo? ¿De cuántos alumnos son?
+13. ¿Con qué equipo y programas practican?
+14. ¿Quién da las clases y qué experiencia tiene?
+15. ¿En qué puede trabajar alguien que lo termina?
+
+--- Precios y promociones ---
+16. En una publicación la inscripción aparece en $2,000 y en otra en $2,200. ¿Cuál es la correcta?
+17. ¿La mensualidad de $2,300 sigue vigente? ¿Es precio normal o de promoción, y hasta cuándo?
+18. ¿Hay descuentos, becas, facilidades de pago o meses sin intereses? ¿Qué formas de pago aceptas?
+
+--- Certificaciones y validez oficial ---
+(aquí entra en todo el detalle que puedas)
+19. ¿Qué certificaciones se pueden obtener con ustedes? Di el nombre completo y la clave de cada una.
+20. De cada una, ¿qué institución la emite y qué documento recibe la persona: certificado, diploma o constancia?
+21. ¿Qué certificación corresponde a cada curso? ¿Las tres áreas tienen una o solo algunas?
+22. ¿La certificación viene incluida al terminar el curso o se hace y se paga aparte?
+23. Me contaste de una certificación con validez en México, Estados Unidos y Canadá. ¿Cuál es, quién la respalda en cada país y para qué le sirve a quien la tiene? ¿Tienes algún documento o página oficial donde se explique?
+24. Tenemos que son Centro Evaluador CONOCER-SEP con la clave CE0161-ECE089-12, y que tienen el registro STPS VTR 120321EQ0-0013. ¿Están correctos y vigentes? ¿Qué te permite hacer cada uno?
+25. Sobre la certificación EC1202 (estudio de grabación y transmisión): ¿para quién es, qué requisitos pide, cuánto cuesta y cómo es el proceso de 2 días? ¿Hay que tomar un curso antes?
+26. ¿Se puede certificar alguien que ya tiene experiencia pero nunca estudió con ustedes?
+
+--- Alumnos ---
+27. ¿Qué te preguntan siempre antes de inscribirse, y qué les contestas?
+28. ¿Qué pasos sigue alguien para inscribirse y qué documentos necesita?
+29. ¿Tienes historias de alumnos a los que les haya ido bien? ¿Te dan permiso de contarlas en el sitio?
+
+
+======== VYA SHOW ========
+
+--- El servicio ---
+1. ¿Cómo le explicarías a un cliente qué hace VYA Show?
+2. ¿En qué tipo de eventos trabajan? ¿Cuáles son los más comunes y cuáles te gustaría tener más?
+3. ¿De qué tamaño son los eventos que pueden cubrir, del más chico al más grande?
+4. ¿Qué te distingue de otros que rentan equipo?
+
+--- Qué incluye la renta ---
+5. Cuéntame un servicio completo de principio a fin, desde que el cliente te escribe hasta que recogen el equipo.
+6. ¿Qué incluye siempre? Por ejemplo: transporte, instalación, pruebas, operación durante el evento, soporte y desmontaje.
+7. ¿Qué personal va: ingeniero de audio, técnico de iluminación, operador de pantallas, ayudantes? ¿Se queda todo el evento?
+8. ¿Siempre se renta con personal o hay equipo que el cliente se puede llevar solo?
+9. ¿Qué se cobra aparte?
+
+--- El equipo ---
+10. ¿Qué equipo de audio quieres mencionar en el sitio? Si quieres presumir marcas y modelos, dímelos.
+11. ¿Qué tienes de iluminación?
+12. ¿Qué tienes de pantallas LED o video? ¿De qué medidas?
+13. ¿Rentas también instrumentos, backline (amplificadores, batería, teclados), microfonía, escenarios, estructuras, plantas de luz o efectos?
+14. ¿Tienes paquetes armados o cada evento se cotiza por separado?
+
+--- Cotización y condiciones ---
+15. ¿Quieres publicar algún precio, aunque sea "desde tanto", o prefieres que todo sea por cotización?
+16. ¿Qué datos necesitas para cotizar: fecha, lugar, número de personas, horario?
+17. ¿Con cuánta anticipación hay que reservar? ¿Pides anticipo? ¿Qué pasa si cancelan?
+18. ¿A qué ciudades o zonas van? ¿Cobran el traslado?
+
+--- Experiencia ---
+19. ¿Qué eventos, artistas, empresas o instituciones quieres presumir? ¿Podemos nombrarlos?
+
+--- Sala de ensayos ---
+20. ¿Está bien que la sala aparezca dentro de VYA Show o la pondrías en otro lado?
+21. ¿Qué equipo incluye, cuántas personas caben y qué tiene que llevar la banda?
+22. ¿Cuánto cuesta, en qué horarios está disponible y cómo se reserva?
+23. ¿También se puede grabar ahí? ¿Ofreces grabación, mezcla o mastering como servicio?
+
+
+======== VYA SHOP ========
+
+La idea es que no sea una tienda en línea, sino un catálogo chico que invite a pedirte asesoría gratis antes de comprar.
+
+1. ¿Cómo explicarías qué es VYA Shop y a quién le vendes: músicos, estudios, iglesias, escuelas, empresas?
+2. ¿Por qué conviene comprarte a ti y no en una tienda grande o por internet?
+3. ¿Cómo funciona la asesoría gratis? ¿Es por WhatsApp, por llamada o en persona? ¿Qué te tienen que contar?
+
+--- Productos ---
+4. ¿Qué productos quieres mostrar? Con unos 6 a 12 es suficiente para empezar.
+5. De cada uno, dime:
+   - Nombre, marca y modelo
+   - Qué es, en una o dos frases sencillas
+   - Para quién o para qué lo recomiendas
+   - Si quieres mostrar el precio y cuál es
+   - Si lo tienes en existencia o es sobre pedido
+6. ¿Cómo los agruparías? Por ejemplo: micrófonos, bocinas, interfaces, audífonos, cables.
+7. ¿Eres distribuidora autorizada de alguna marca? ¿De cuáles?
+
+--- Venta ---
+8. ¿Todo es nuevo o también vendes usado?
+9. ¿Qué garantía das? ¿Qué pasa si sale defectuoso?
+10. ¿Haces envíos o solo entregas en Xalapa? ¿Ofreces instalación?
+11. ¿Qué formas de pago aceptas? ¿Das factura?
+12. ¿Los alumnos de VYA Training tienen algún descuento?
+
+
+======== DATOS GENERALES DE VYA ========
+
+--- La empresa ---
+1. ¿Cuál es la historia de VYA? ¿Quién la fundó, cuándo y por qué? En los logos dice "Est. 2010": ¿es el año correcto?
+2. ¿Qué significa el nombre VYA?
+3. ¿Cómo presentarías a la empresa completa, con sus tres divisiones, en dos o tres frases?
+4. ¿Quiénes forman el equipo? ¿Quieres que aparezcan en el sitio?
+5. En Google aparecen como empresa de una mujer y como lugar amigable con la comunidad LGBTQ+. ¿Quieres que lo mencionemos?
+
+--- Contacto ---
+6. ¿Quieres un solo WhatsApp para las tres divisiones o uno para cada una? Hoy tenemos 228 603 8086 para cursos y 228 234 0094 para renta. ¿Son correctos? ¿Cuál usamos para Shop?
+7. ¿Quieres mostrar también un teléfono fijo o un correo?
+8. La dirección que tenemos es C. Gob. Antonio Nava 58, Col. Juan de la Luz Enríquez, C.P. 91140, Xalapa. ¿Es correcta? ¿Las tres divisiones están ahí? ¿Hay alguna referencia para llegar o estacionamiento?
+9. ¿Cuál es el horario de atención? ¿Se puede llegar sin cita?
+10. ¿Qué redes sociales usas? ¿Cada división tiene las suyas?
+
+--- Imagen ---
+11. Pusimos los tres logos en el mismo rosa neón para que resalten sobre el negro. ¿Te gusta así o hay un rosa oficial que debamos respetar?
+12. ¿Hay un logo general de VYA o solo los tres de las divisiones?
+13. ¿Tienes los logos en archivo original (AI, SVG, PDF o EPS)?
+14. ¿Tienes fotos o videos buenos de las clases, el estudio, los eventos, el equipo y la sala? ¿Las personas que salen dieron permiso?
+
+--- El sitio ---
+15. ¿Qué es lo más importante que quieres lograr con el sitio: más alumnos, más rentas, más ventas?
+16. ¿Ya tienes un dominio, por ejemplo vyatraining.com.mx? Si no, ¿qué nombre te gustaría?
+17. ¿Hay algún sitio web que te guste como ejemplo? ¿Qué te gusta de él?
+18. ¿Hay algo que definitivamente no quieras que aparezca?
+
+Las fotos y los logos mándamelos directo a mí. Si puedes, por WhatsApp envíalos como documento, para que no pierdan calidad.
+
+
+======== PÁGINA DE INICIO ========
+
+Abre el sitio aquí: [PEGAR ENLACE]
+
+Míralo mientras hablas y ve bajando poco a poco. De cada parte, di: "se queda", "se queda pero más corta", "se va a la página de su división" o "se quita". Y cuéntame por qué, o qué le cambiarías.
+
+1. La parte de arriba, con los tres paneles: Show, Training y Shop. ¿Te gusta el orden y que Training sea el más grande? ¿Están bien las frases de cada uno?
+2. Los avales: SEP, CONOCER y STPS.
+3. El Curso Profesional de Audio, con módulos, horarios y precios.
+4. La certificación EC1202.
+5. La renta de equipo.
+6. La sala de ensayos y la venta de equipo.
+7. Las reseñas de Google.
+8. La ubicación y el contacto.
+
+--- Y en general ---
+9. Si alguien solo ve la página de inicio 10 segundos, ¿qué es lo que tiene que entender?
+10. ¿Falta algo que te gustaría ver ahí?
+11. ¿Quieres que los precios aparezcan en el inicio, solo en la página de Training o en ningún lado?
+12. ¿Qué te parecen los colores, las letras y el estilo? ¿Se siente como VYA?
+13. Entra también a las páginas de Show, Training y Shop desde el menú. ¿Algo está mal, falta o sobra?

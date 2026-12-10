@@ -1,7 +1,11 @@
 # VYA Training: sitio web muestra
 
 ## Qué es este proyecto
-Sitio muestra (primera idea) para **VYA Training**, escuela de audio y video en Xalapa, Veracruz.
+Sitio muestra (primera idea) para **VYA**, en Xalapa, Veracruz. Contacto del cliente: Ceci.
+VYA tiene 3 divisiones; el enfoque principal es **VYA Training**:
+- **VYA Training** (`/training`): escuela de ingeniería en audio, producción musical y producción de música electrónica.
+- **VYA Show** (`/show`): renta de equipo, siempre con el personal que lo instala y lo opera. Incluye la sala de ensayos.
+- **VYA Shop** (`/shop`): venta de equipo. Sin tienda en línea: solo un catálogo informativo de pocos productos que invita a pedir asesoría gratuita antes de comprar.
 Se lo voy a mandar al cliente como propuesta, así que tiene que verse profesional y funcionar bien en celular.
 También es pieza de mi portafolio como desarrollador: el código debe ser limpio, ordenado y fácil de leer.
 
@@ -9,7 +13,7 @@ Desarrollador: Manuel Aguilera (estudiante full stack). Háblame en español, di
 Explícame brevemente lo que haces y por qué, porque también estoy aprendiendo.
 
 ## Stack
-- **React + Vite + TypeScript + Tailwind CSS**, una sola página (landing). Es el stack que estoy aprendiendo.
+- **React + Vite + TypeScript + Tailwind CSS**, con **React Router** para las páginas (en Netlify lo respalda `public/_redirects`). Es el stack que estoy aprendiendo.
 - Sin backend por ahora. Los botones de contacto abren WhatsApp (`https://wa.me/52...`).
 - Deploy previsto: Vercel o Netlify (plan gratis).
 - Más adelante (venta extra): formulario de inscripción o de cotización de renta con Supabase.
@@ -22,7 +26,7 @@ Explícame brevemente lo que haces y por qué, porque también estoy aprendiendo
 ## Identidad visual (respetar, debe parecerse a su Instagram)
 - Fondo negro o casi negro (#0a0a0a); acento rosa/magenta neón (aprox. #e0218a / #ff2d95) con brillos (glow).
 - Tipografía de títulos condensada y en negritas (p. ej. Bebas Neue u Oswald); texto en Inter o similar.
-- Logo circular: "VYA · Training Center · Audio · Video" (rosa sobre negro).
+- Un logo circular por división (rosa sobre negro). Originales en `referencias/logos/`; versiones optimizadas en `src/assets/logos/`, que usa `Logo.tsx`.
 - Estilo: estudio de grabación, consolas, luces de escenario. Moderno y con energía, sin saturar.
 - Las imágenes de referencia están en `referencias/`. Si falta una foto, usa un placeholder claro y anótalo en la sección "Pendientes".
 
@@ -52,16 +56,13 @@ Explícame brevemente lo que haces y por qué, porque también estoy aprendiendo
 - Carlos Pérez: "El único lugar que hay para aprender audio profesional con gente que realmente sabe, también tienen equipo en renta."
 - Atzin Bravo: "Escuela de audio de buen nivel, tienen buenos profesores y equipo bueno para hacer prácticas... Tienen grabaciones de buen nivel."
 
-## Estructura de la página
-1. Header fijo con logo y menú (Cursos, Certificación, Renta, Contacto), más botón de WhatsApp
-2. Hero: "Aprende audio profesional con validez oficial". Avales SEP/CONOCER/STPS y CTA a WhatsApp
-3. Curso Profesional de Audio: 3 tarjetas de módulo, horarios y precios de promoción
-4. Certificación EC1202
-5. Renta de equipo audiovisual, con CTA "Cotiza ahora"
-6. Sala de ensayos y venta de equipo (bloque corto)
-7. Reseñas, con la calificación de Google 4.5 ★
-8. Ubicación: mapa embebido de Google Maps, dirección y horarios
-9. Footer con redes, teléfonos y botón flotante de WhatsApp
+## Estructura del sitio
+Una página por archivo en `src/pages/`. `Layout.tsx` pone en todas el Header, la Ubicación/contacto, el Footer y el botón flotante de WhatsApp.
+- **Menú:** Inicio, VYA Show, VYA Training, VYA Shop, Contacto, más botón de WhatsApp (usa el número de la división abierta).
+- **Inicio (`/`):** Hero con 3 paneles clicables (Show a la izquierda, Training al centro y destacado, Shop a la derecha), avales, curso, certificación, renta, sala de ensayos y venta, reseñas.
+- **Training (`/training`):** portada "Aprende audio profesional con validez oficial", avales, curso (módulos, horarios y precios), certificación EC1202 y reseñas.
+- **Show (`/show`):** portada, renta de equipo con CTA "Cotiza ahora" y sala de ensayos.
+- **Shop (`/shop`):** página base con invitación a la asesoría gratuita; falta el catálogo.
 
 ## Reglas de código
 - Un componente de React por sección en `src/components/` (Hero.tsx, Curso.tsx, etc.).
@@ -73,10 +74,15 @@ Explícame brevemente lo que haces y por qué, porque también estoy aprendiendo
 
 ## Pendientes / dudas con el cliente
 - La inscripción aparece en $2,000 en un post y en $2,200 en otro (por ahora se usa $2,000).
-- Fotos en alta resolución y logo en vector (SVG/PNG sin fondo).
+- Fotos en alta resolución.
+- Logos: los tres usan el rosa del sitio (#ff2d95) por decisión nuestra, para que resalten sobre el negro. Training llegó en blanco y negro; Show y Shop, en magenta más oscuro (aprox. #b80070 y #c80088). Confirmar con Ceci el color oficial. Show llegó en JPG: pedir el original en vector. ¿Hay un logo general de VYA? (el Inicio usa el de Training).
 - Precios de sala de ensayos y catálogo de venta de equipo.
+- VYA Training: temario, duración, precios y avales de producción musical y de música electrónica (solo tenemos el Curso Profesional de Audio). Confirmar si "ingeniería en audio" es curso o carrera, para no prometer un título.
+- VYA Show: confirmar si también se rentan instrumentos musicales.
+- VYA Shop: productos del catálogo y número de WhatsApp (por ahora usa el de cursos).
+- Definir qué contenido del Inicio se pasa a las otras páginas o se elimina (por ahora está repetido a propósito).
 - ¿Dominio propio? (p. ej. vyatraining.com.mx)
-- Las imágenes de `referencias/` son flyers con texto, no fotos reutilizables: el sitio usa por ahora solo gráficos (logo SVG recreado en `Logo.tsx`, brillos e íconos). Faltan fotos del estudio, clases y eventos.
+- Las imágenes de `referencias/` son flyers con texto, no fotos reutilizables: el sitio usa por ahora solo gráficos (logos, brillos e íconos). Faltan fotos del estudio, clases y eventos.
 - Imagen Open Graph: `public/og-image.svg` es provisional. WhatsApp/Facebook necesitan PNG/JPG de 1200×630, con URL absoluta cuando haya dominio.
 - Horario de atención de la oficina (en Ubicación se muestran los horarios de clases).
 - Textos de apoyo redactados por mí (beneficios de la certificación, sala de ensayos, venta de equipo): validarlos con el cliente.

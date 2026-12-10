@@ -1,29 +1,22 @@
-import Certificacion from './components/Certificacion'
-import Curso from './components/Curso'
-import Extras from './components/Extras'
-import Footer from './components/Footer'
-import Header from './components/Header'
-import Hero from './components/Hero'
-import Renta from './components/Renta'
-import Resenas from './components/Resenas'
-import Ubicacion from './components/Ubicacion'
-import WhatsAppFlotante from './components/WhatsAppFlotante'
+import { Navigate, Route, Routes } from 'react-router'
+import Layout from './components/Layout'
+import Inicio from './pages/Inicio'
+import Shop from './pages/Shop'
+import Show from './pages/Show'
+import Training from './pages/Training'
 
+// Cada <Route> relaciona una dirección con una página. Todas comparten el mismo Layout.
 export default function App() {
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <Curso />
-        <Certificacion />
-        <Renta />
-        <Extras />
-        <Resenas />
-        <Ubicacion />
-      </main>
-      <Footer />
-      <WhatsAppFlotante />
-    </>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Inicio />} />
+        <Route path="training" element={<Training />} />
+        <Route path="show" element={<Show />} />
+        <Route path="shop" element={<Shop />} />
+        {/* Una dirección que no existe regresa al inicio */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
   )
 }

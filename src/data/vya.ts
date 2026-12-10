@@ -12,8 +12,8 @@ export function formatoTelefono(numero: string): string {
 }
 
 export const negocio = {
-  nombre: 'VYA Training',
-  subtitulo: 'Training Center · Audio · Video',
+  nombre: 'VYA',
+  subtitulo: 'Training · Show · Shop',
   ciudad: 'Xalapa, Veracruz',
   direccion: {
     calle: 'C. Gob. Antonio Nava 58',
@@ -39,9 +39,63 @@ export const negocio = {
 export const mensajes = {
   cursos: 'Hola VYA Training, me interesa el Curso Profesional de Audio. ¿Cuándo es el próximo inicio?',
   certificacion: 'Hola VYA Training, quiero información sobre la certificación EC1202.',
-  renta: 'Hola VYA Training, quiero cotizar renta de equipo para mi evento.',
-  extras: 'Hola VYA Training, quiero información sobre la sala de ensayos / venta de equipo.',
+  renta: 'Hola VYA Show, quiero cotizar renta de equipo para mi evento.',
+  sala: 'Hola VYA Show, quiero información sobre la sala de ensayos.',
+  shop: 'Hola VYA Shop, me gustaría recibir asesoría gratuita para elegir equipo.',
 }
+
+/** Lo que enseña VYA Training. Se usa en el Hero y en la página de Training. */
+export const especialidades = 'ingeniería en audio, producción musical y producción de música electrónica'
+
+// --- Divisiones de VYA ---
+// El orden es el del Hero: izquierda, centro y derecha.
+
+export type DivisionId = 'show' | 'training' | 'shop'
+
+export interface Division {
+  id: DivisionId
+  nombre: string
+  ruta: string
+  etiqueta: string
+  descripcion: string
+  accion: string
+  whatsapp: string
+  mensaje: string
+}
+
+export const divisiones: Division[] = [
+  {
+    id: 'show',
+    nombre: 'VYA Show',
+    ruta: '/show',
+    etiqueta: 'Renta de equipo',
+    descripcion: 'Equipo con personal que lo instala y lo opera.',
+    accion: 'Ver renta',
+    whatsapp: negocio.whatsapp.renta,
+    mensaje: mensajes.renta,
+  },
+  {
+    id: 'training',
+    nombre: 'VYA Training',
+    ruta: '/training',
+    etiqueta: 'Cursos y certificación',
+    descripcion: `Escuela de ${especialidades}.`,
+    accion: 'Conoce los cursos',
+    whatsapp: negocio.whatsapp.cursos,
+    mensaje: mensajes.cursos,
+  },
+  {
+    id: 'shop',
+    nombre: 'VYA Shop',
+    ruta: '/shop',
+    etiqueta: 'Venta de equipo',
+    descripcion: 'Te asesoramos gratis antes de que compres tu equipo.',
+    accion: 'Conoce más',
+    // Pendiente: confirmar si la tienda tendrá su propio número.
+    whatsapp: negocio.whatsapp.cursos,
+    mensaje: mensajes.shop,
+  },
+]
 
 export const avales = [
   { siglas: 'SEP', nombre: 'Secretaría de Educación Pública', detalle: 'Validez oficial' },
@@ -49,11 +103,10 @@ export const avales = [
   { siglas: 'STPS', nombre: 'Registro STPS', detalle: 'VTR 120321EQ0-0013' },
 ]
 
+/** Enlaces a las páginas del sitio (menú y pie de página). */
 export const navegacion = [
-  { label: 'Cursos', href: '#cursos' },
-  { label: 'Certificación', href: '#certificacion' },
-  { label: 'Renta', href: '#renta' },
-  { label: 'Contacto', href: '#contacto' },
+  { label: 'Inicio', ruta: '/' },
+  ...divisiones.map(({ nombre, ruta }) => ({ label: nombre, ruta })),
 ]
 
 // --- Curso Profesional de Audio ---
@@ -143,16 +196,23 @@ export type IconoRenta = (typeof renta.equipos)[number]['icono']
 
 // --- Otros servicios ---
 
-export const extras = [
-  {
-    titulo: 'Sala de ensayos',
-    texto: 'Espacio equipado para que tu banda ensaye con buen sonido. Pregunta por disponibilidad y tarifas.',
-  },
-  {
-    titulo: 'Venta de equipo',
-    texto: 'Equipo de audio para tu proyecto o estudio. Pregunta por el catálogo disponible.',
-  },
-]
+export interface Servicio {
+  titulo: string
+  texto: string
+  mensaje: string
+}
+
+export const salaEnsayos: Servicio = {
+  titulo: 'Sala de ensayos',
+  texto: 'Espacio equipado para que tu banda ensaye con buen sonido. Pregunta por disponibilidad y tarifas.',
+  mensaje: mensajes.sala,
+}
+
+export const ventaEquipo: Servicio = {
+  titulo: 'Venta de equipo',
+  texto: 'Equipo de audio para tu proyecto o estudio. Pregunta por el catálogo disponible.',
+  mensaje: mensajes.shop,
+}
 
 // --- Reseñas reales de Google ---
 
