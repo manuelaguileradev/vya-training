@@ -1,4 +1,15 @@
-import { horarios, mensajes, modulos, negocio, pesos, precios, proximoInicio } from '../data/vya'
+import {
+  curso,
+  facilidadesPago,
+  horarios,
+  mensajes,
+  modulos,
+  negocio,
+  pesos,
+  precios,
+  fechaInicio,
+  proximoInicio,
+} from '../data/vya'
 import type { Modulo } from '../data/vya'
 import { CheckIcon, ClockIcon } from './Icons'
 import WhatsAppButton from './WhatsAppButton'
@@ -40,32 +51,45 @@ function ModuloCard({ modulo }: { modulo: Modulo }) {
   )
 }
 
-function Precio({ etiqueta, promo, antes }: { etiqueta: string; promo: number; antes: number }) {
+function Precio({ etiqueta, monto }: { etiqueta: string; monto: number }) {
   return (
     <div>
       <p className="text-sm text-neutral-400">{etiqueta}</p>
-      <p className="flex items-baseline gap-3">
-        <span className="font-display text-5xl text-white">{pesos(promo)}</span>
-        <s className="text-neutral-500">
-          <span className="sr-only">Antes </span>
-          {pesos(antes)}
-        </s>
-      </p>
+      <p className="font-display text-5xl text-white">{pesos(monto)}</p>
     </div>
   )
 }
+
+/** Datos clave del curso, en una franja de cuatro. */
+const datosClave = [
+  { etiqueta: 'Duración', valor: curso.duracion },
+  { etiqueta: 'Grupos', valor: `Máximo ${curso.cupoMaximo} personas` },
+  { etiqueta: 'Certificado', valor: 'CONOCER · SEP' },
+  { etiqueta: 'Inicio de clases', valor: fechaInicio ?? 'Pregúntanos' },
+]
 
 export default function Curso() {
   return (
     <section id="cursos" className="section">
       <div className="max-w-2xl">
-        <p className="eyebrow">Curso Profesional de Audio</p>
-        <h2 className="heading mt-3">3 módulos, de lo básico al estudio de grabación</h2>
+        <p className="eyebrow">
+          {curso.nombre} · {curso.nombreFlyer}
+        </p>
+        <h2 className="heading mt-3">{curso.lema}</h2>
         <p className="mt-4 text-neutral-300">
-          Avanza a tu ritmo: empieza con el tronco común y especialízate en audio en vivo y grabación. Cada módulo
-          incluye horas de prácticas profesionales.
+          3 módulos, de lo básico al estudio de grabación: empiezas con el tronco común y te especializas en audio en
+          vivo y grabación. Cada módulo incluye horas de prácticas profesionales. {curso.certificado}
         </p>
       </div>
+
+      <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
+        {datosClave.map((dato) => (
+          <div key={dato.etiqueta} className="bg-ink-soft p-5">
+            <dt className="text-xs font-semibold tracking-widest text-neutral-400 uppercase">{dato.etiqueta}</dt>
+            <dd className="mt-1 font-display text-2xl tracking-wide text-white md:text-3xl">{dato.valor}</dd>
+          </div>
+        ))}
+      </dl>
 
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {modulos.map((modulo) => (
@@ -80,7 +104,7 @@ export default function Curso() {
           </h3>
           <ul className="mt-5 divide-y divide-line">
             {horarios.map((h) => (
-              <li key={h.dias} className="flex flex-wrap justify-between gap-x-4 py-3">
+              <li key={`${h.dias} ${h.hora}`} className="flex flex-wrap justify-between gap-x-4 py-3">
                 <span>{h.dias}</span>
                 <span className="font-semibold text-white">{h.hora}</span>
               </li>
@@ -95,9 +119,17 @@ export default function Curso() {
             Promoción
           </span>
           <div className="relative mt-5 grid gap-6 sm:grid-cols-2">
-            <Precio etiqueta="Inscripción por módulo" {...precios.inscripcion} />
-            <Precio etiqueta="Mensualidad" {...precios.mensualidad} />
+            <Precio etiqueta="Inscripción" monto={precios.inscripcion} />
+            <Precio etiqueta="Mensualidad" monto={precios.mensualidad} />
           </div>
+          <ul className="relative mt-6 space-y-2 text-sm">
+            {facilidadesPago.map((facilidad) => (
+              <li key={facilidad} className="flex items-start gap-2">
+                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-neon" />
+                <span>{facilidad}</span>
+              </li>
+            ))}
+          </ul>
           <WhatsAppButton
             numero={negocio.whatsapp.cursos}
             mensaje={mensajes.cursos}

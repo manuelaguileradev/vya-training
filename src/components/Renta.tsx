@@ -1,7 +1,7 @@
 import type { ComponentType, SVGProps } from 'react'
 import { mensajes, negocio, renta } from '../data/vya'
 import type { IconoRenta } from '../data/vya'
-import { GearIcon, LightIcon, ScreenIcon, SpeakerIcon } from './Icons'
+import { DrumIcon, LightIcon, ScreenIcon, SpeakerIcon } from './Icons'
 import WhatsAppButton from './WhatsAppButton'
 
 // "Record" de TypeScript: relaciona cada nombre de ícono del archivo de datos con su componente.
@@ -9,7 +9,7 @@ const iconos: Record<IconoRenta, ComponentType<SVGProps<SVGSVGElement>>> = {
   sonido: SpeakerIcon,
   iluminacion: LightIcon,
   pantalla: ScreenIcon,
-  equipo: GearIcon,
+  backline: DrumIcon,
 }
 
 export default function Renta() {
@@ -23,8 +23,7 @@ export default function Renta() {
           </h2>
         </div>
         <p className="text-neutral-300">
-          Sonido, iluminación, pantallas LED y equipo profesional para tu evento.{' '}
-          <strong className="text-white">{renta.incluye}.</strong>
+          {renta.descripcion} <strong className="text-white">{renta.incluye}.</strong>
         </p>
       </div>
 

@@ -37,7 +37,7 @@ export const negocio = {
 } as const
 
 export const mensajes = {
-  cursos: 'Hola VYA Training, me interesa el Curso Profesional de Audio. ¿Cuándo es el próximo inicio?',
+  cursos: 'Hola VYA Training, quiero información para inscribirme a sus cursos.',
   certificacion: 'Hola VYA Training, quiero información sobre la certificación EC1202.',
   renta: 'Hola VYA Show, quiero cotizar renta de equipo para mi evento.',
   sala: 'Hola VYA Show, quiero información sobre la sala de ensayos.',
@@ -100,7 +100,7 @@ export const divisiones: Division[] = [
 export const avales = [
   { siglas: 'SEP', nombre: 'Secretaría de Educación Pública', detalle: 'Validez oficial' },
   { siglas: 'CONOCER', nombre: 'Centro Evaluador', detalle: 'CE0161-ECE089-12' },
-  { siglas: 'STPS', nombre: 'Registro STPS', detalle: 'VTR 120321EQ0-0013' },
+  { siglas: 'STPS', nombre: 'Agente Capacitador Externo', detalle: 'VTR 120321EQ0-0013' },
 ]
 
 /** Enlaces a las páginas del sitio (menú y pie de página). */
@@ -109,7 +109,80 @@ export const navegacion = [
   ...divisiones.map(({ nombre, ruta }) => ({ label: nombre, ruta })),
 ]
 
-// --- Curso Profesional de Audio ---
+// --- VYA Training: la escuela ---
+
+export const escuela = {
+  desde: 2010,
+  historia:
+    'VYA Training nació en 2010, cuando nuestros clientes nos empezaron a pedir que les enseñáramos audio profesional. Desde entonces formamos ingenieros que aprenden haciendo.',
+}
+
+/** Lo que nos distingue de otras escuelas de audio. */
+export const diferenciadores = [
+  {
+    titulo: 'Prácticas en eventos reales',
+    texto: 'Practicas en eventos de verdad, con público, artistas y operadores profesionales.',
+  },
+  {
+    titulo: 'Rodeado del mundo profesional',
+    texto: 'Trabajamos con artistas, así que desde el principio convives con la industria.',
+  },
+  {
+    titulo: 'Empiezas desde cero',
+    texto:
+      'No necesitas conocimientos previos: vas de las conexiones de un escenario a mezclar un concierto o una grabación.',
+  },
+  {
+    titulo: 'Modelo híbrido',
+    texto: 'Clases en línea y presenciales, con fechas para practicar con el equipo de nuestras instalaciones.',
+  },
+]
+
+/** Oferta educativa. Los textos de cada programa están pendientes de validar con el cliente. */
+export const programas = [
+  {
+    titulo: 'Ingeniería en Audio',
+    texto: 'Audio en vivo y grabación, desde lo básico hasta la operación de sistemas grandes.',
+    // Este programa ya tiene su plan completo en la página: el enlace lleva ahí en vez de a WhatsApp.
+    ancla: '#cursos',
+  },
+  { titulo: 'Producción Musical', texto: 'Aprende a producir música de principio a fin.' },
+  { titulo: 'Producción de Música Electrónica', texto: 'Crea y produce tus propios tracks de música electrónica.' },
+  { titulo: 'Cursos personalizados', texto: '¿Necesitas aprender algo en específico? Armamos un curso a tu medida.' },
+  {
+    titulo: 'Master classes',
+    texto: 'Clases con ingenieros muy reconocidos de la industria musical en México y el mundo.',
+  },
+]
+
+export const campoLaboral = [
+  'Estudios de grabación',
+  'Estudios de televisión',
+  'Cabinas de radio',
+  'Conciertos y eventos masivos',
+]
+
+export const facilidadesPago = ['Becas si ya trabajas en el audio profesional', 'Meses sin intereses']
+
+export const inscripcion = {
+  pago: 'Paga la inscripción y la primera mensualidad.',
+  documentos: [
+    'INE',
+    'Comprobante de domicilio',
+    'Comprobante de tu último grado de estudios (secundaria o preparatoria)',
+  ],
+}
+
+// --- Ingeniería en Audio (en los flyers: "Curso de Audio Profesional") ---
+
+export const curso = {
+  nombre: 'Ingeniería en Audio',
+  nombreFlyer: 'Curso de Audio Profesional',
+  lema: '¡Aprende de verdad, trabaja como profesional!',
+  duracion: '1 año 8 meses',
+  cupoMaximo: 6,
+  certificado: 'Al terminar recibes un certificado con validez oficial de CONOCER · SEP.',
+}
 
 export interface Modulo {
   numero: number
@@ -151,26 +224,51 @@ export const modulos: Modulo[] = [
   },
 ]
 
+/** Precios de promoción del grupo que inicia el 18 de enero de 2027. */
 export const precios = {
-  inscripcion: { promo: 2000, antes: 3000 },
-  mensualidad: { promo: 2300, antes: 2800 },
+  inscripcion: 2200,
+  mensualidad: 2300,
 }
 
 export const horarios = [
-  { dias: 'Lunes, miércoles y viernes', hora: '12:00 – 14:00' },
-  { dias: 'Martes, miércoles y jueves', hora: '16:00 – 18:00' },
+  { dias: 'Lunes, martes y miércoles', hora: '10:00 – 12:00' },
+  { dias: 'Lunes, martes y miércoles', hora: '16:00 – 18:00' },
   { dias: 'Sábados', hora: '9:00 – 14:00' },
 ]
 
-export const proximoInicio = 'Próximo inicio: pregúntanos por WhatsApp'
+// --- Próximo inicio de clases ---
+// El texto cambia solo según la fecha de quien visita el sitio; no hace falta volver a publicar.
+// Para un grupo nuevo, solo cambia INICIO_CLASES (y los precios si cambian).
+
+const INICIO_CLASES = new Date(2027, 0, 18) // Ojo: en JavaScript los meses empiezan en 0, así que 0 = enero.
+const DIAS_PARA_INCORPORARSE = 14 // Se aceptan alumnos hasta dos semanas después del inicio.
+
+const fechaLimite = new Date(INICIO_CLASES)
+fechaLimite.setDate(fechaLimite.getDate() + DIAS_PARA_INCORPORARSE)
+
+const hoy = new Date()
+const fechaInicioTexto = INICIO_CLASES.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })
+
+/** Fecha de inicio mientras todavía hay lugar para inscribirse; null cuando ya pasó el plazo. */
+export const fechaInicio: string | null = hoy < fechaLimite ? fechaInicioTexto : null
+
+/** Aviso del próximo inicio: antes, durante las dos semanas de gracia y después. */
+export const proximoInicio =
+  hoy < INICIO_CLASES
+    ? `Inicio de clases: ${fechaInicioTexto}`
+    : hoy < fechaLimite
+      ? `Las clases empezaron el ${fechaInicioTexto}: aún puedes incorporarte`
+      : 'Próximo inicio: pregúntanos por WhatsApp'
 
 // --- Certificación ---
 
 export const certificacion = {
   clave: 'EC1202',
-  nombre: 'Operación de estudio de grabación y transmisión',
+  nombre: 'Operación de estudios de grabación y transmisión',
   aval: 'SEP / CONOCER',
   gancho: 'Certifícate en solo 2 días',
+  abierta:
+    'Cualquier persona con conocimientos de estudios de grabación y transmisión puede certificarse, aunque no haya estudiado con nosotros.',
   beneficios: [
     { titulo: 'Avala tu experiencia', texto: 'Convierte años de trabajo en un documento oficial.' },
     { titulo: 'Abre más oportunidades', texto: 'Un respaldo oficial que te distingue al buscar trabajo o clientes.' },
@@ -178,21 +276,123 @@ export const certificacion = {
   ],
 }
 
-// --- Renta de equipo ---
+// --- VYA Show: renta de equipo ---
+// Fuente: lo que contó Ceci (dic. 2026) y su rider 2026. Solo una selección del equipo, no la lista completa.
 
 export const renta = {
   lema: 'Tu evento, nuestro compromiso',
-  incluye: 'Entrega, instalación y soporte técnico incluidos',
+  descripcion: 'Audio, video, iluminación y backline profesional para artistas y eventos.',
+  incluye: 'Visitamos el lugar, trasladamos, montamos y operamos con nuestro propio personal',
   equipos: [
-    { icono: 'sonido', titulo: 'Sonido', texto: 'Potencia y claridad para cualquier espacio.' },
-    { icono: 'iluminacion', titulo: 'Iluminación', texto: 'Ambientes impactantes que transforman tu evento.' },
-    { icono: 'pantalla', titulo: 'Pantallas LED', texto: 'Imágenes nítidas para mayor impacto visual.' },
-    { icono: 'equipo', titulo: 'Equipo profesional', texto: 'Tecnología de calidad y personal capacitado.' },
+    { icono: 'sonido', titulo: 'Audio', texto: 'Consolas digitales, line array, monitores y microfonía inalámbrica.' },
+    { icono: 'pantalla', titulo: 'Video', texto: 'Pantalla LED, cámaras profesionales, streaming y mapping.' },
+    { icono: 'iluminacion', titulo: 'Iluminación', texto: 'Beams, pares y control profesional para tu show.' },
+    {
+      icono: 'backline',
+      titulo: 'Backline',
+      texto: 'Batería, amplificadores y percusiones de las marcas que piden los riders.',
+    },
   ],
-  eventos: ['Conciertos', 'Eventos corporativos', 'Fiestas', 'Graduaciones', 'Conferencias'],
+  eventos: ['Artistas y conciertos', 'Eventos sociales', 'Eventos corporativos', 'Conferencias', 'Graduaciones'],
 } as const
 
+export const show = {
+  cobertura: 'Xalapa, Veracruz y alrededores',
+  capacidad: { desde: 'Un café o un bar', hasta: 'Conciertos de hasta 10,000 personas' },
+  proceso: [
+    { titulo: 'Scouting', texto: 'Visitamos el lugar de tu evento para recomendarte el equipo y el sistema ideales.' },
+    { titulo: 'Traslado', texto: 'Llevamos todo el equipo hasta tu evento.' },
+    { titulo: 'Montaje', texto: 'Instalamos el sistema y lo dejamos listo antes de que empiece tu evento.' },
+    {
+      titulo: 'Operación',
+      texto: 'Nuestros ingenieros de audio, iluminación y video, con amplia experiencia, operan tu show.',
+    },
+  ],
+  equipo: [
+    { categoria: 'Consolas', marcas: ['DiGiCo S21', 'Midas M32 Live', 'Waves eMotion LV1'] },
+    {
+      categoria: 'Sistema de sonido',
+      marcas: ['Line array DAS Event: 12 cajas y 4 subwoofers dobles de 18"', 'Monitores JBL EON y dB Technologies'],
+    },
+    {
+      categoria: 'Inalámbricos',
+      marcas: ['Sennheiser EW-DX, EW G4 y EW G3', 'Shure GLXD4', 'Monitoreo personal in-ear Sennheiser'],
+    },
+    {
+      categoria: 'Micrófonos',
+      marcas: [
+        'Shure SM58, SM57, Beta 52 y Beta 91',
+        'Sennheiser serie e600, e835 y e609',
+        'Kits de batería Shure, Sennheiser y Beyerdynamic',
+      ],
+    },
+    {
+      categoria: 'Video',
+      marcas: [
+        'Pantalla LED de 6 × 3 m, 2K, con procesador Novastar',
+        'Cámaras profesionales y streaming',
+        'Proyectores ViewSonic de tiro corto y mapping',
+      ],
+    },
+    { categoria: 'Iluminación', marcas: ['Beams y pares', 'Control de iluminación ChamSys'] },
+    {
+      categoria: 'Backline',
+      marcas: [
+        'Batería DW Design Series',
+        "Amplificadores Fender '68 Custom Twin Reverb y Hot Rod Deluxe",
+        'Amplificadores de bajo Ampeg',
+        'Percusiones LP: congas, timbales y bongós',
+      ],
+    },
+    { categoria: 'Escenarios', marcas: ['Tarimas y escenarios a la medida, con escalera o rampa'] },
+  ],
+}
+
 export type IconoRenta = (typeof renta.equipos)[number]['icono']
+
+// --- VYA Shop (confirmado por Ceci, dic. 2026). Falta el catálogo de productos. ---
+
+export const shop = {
+  descripcion: 'Instrumentos musicales y audio profesional, con asesoría gratuita antes de comprar.',
+  asesoria: {
+    modalidades: 'En persona o por WhatsApp',
+    porque:
+      'Te asesoramos antes de comprar para que elijas el equipo correcto: así evitas errores de compatibilidad y problemas con la garantía.',
+  },
+  oferta: [
+    {
+      titulo: 'Instrumentos musicales',
+      texto: 'Para músicos que empiezan y para los que ya tocan en vivo o graban.',
+    },
+    {
+      titulo: 'Audio profesional',
+      texto: 'Equipo para sonorizar, grabar y producir, elegido según tu proyecto.',
+    },
+    {
+      titulo: 'Proyectos e instalación',
+      texto: 'Recomendaciones e instalación para estudios de grabación, de televisión y cabinas de radio.',
+    },
+  ],
+  proceso: [
+    {
+      titulo: 'Pide asesoría',
+      texto: 'Gratis, en persona o por WhatsApp. Cuéntanos qué necesitas, cómo es tu espacio o tu proyecto.',
+    },
+    {
+      titulo: 'Recibe recomendaciones',
+      texto: 'Te sugerimos instrumentos, equipo de audio o la configuración ideal para tu estudio, televisora o radio.',
+    },
+    {
+      titulo: 'Compra con seguridad',
+      texto:
+        'Te llevas el equipo adecuado para tu proyecto, sin errores de compatibilidad ni sorpresas con la garantía.',
+    },
+    {
+      titulo: 'Instalación y soporte',
+      texto: 'Integramos el equipo a tu proyecto o coordinamos la instalación, según lo que acordemos.',
+    },
+  ],
+}
 
 // --- Otros servicios ---
 
@@ -210,7 +410,8 @@ export const salaEnsayos: Servicio = {
 
 export const ventaEquipo: Servicio = {
   titulo: 'Venta de equipo',
-  texto: 'Equipo de audio para tu proyecto o estudio. Pregunta por el catálogo disponible.',
+  texto:
+    'Instrumentos musicales y audio profesional para tu proyecto o estudio, con asesoría gratuita antes de comprar.',
   mensaje: mensajes.shop,
 }
 

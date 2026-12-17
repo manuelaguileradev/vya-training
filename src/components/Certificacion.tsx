@@ -18,6 +18,7 @@ export default function Certificacion() {
             {certificacion.nombre.toLowerCase()}, con el aval de {certificacion.aval}. Un papel que respalda lo que ya
             sabes hacer.
           </p>
+          <p className="mt-3 text-neutral-300">{certificacion.abierta}</p>
           <WhatsAppButton numero={negocio.whatsapp.cursos} mensaje={mensajes.certificacion} className="mt-8">
             Quiero certificarme
           </WhatsAppButton>

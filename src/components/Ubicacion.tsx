@@ -35,7 +35,7 @@ export default function Ubicacion() {
               <p className="font-semibold text-white">Horarios de clases</p>
               <ul className="mt-1 space-y-1 text-sm">
                 {horarios.map((h) => (
-                  <li key={h.dias}>
+                  <li key={`${h.dias} ${h.hora}`}>
                     {h.dias}: {h.hora}
                   </li>
                 ))}
