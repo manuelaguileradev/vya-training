@@ -72,10 +72,9 @@ export default function Curso() {
   return (
     <section id="cursos" className="section">
       <div className="max-w-2xl">
-        <p className="eyebrow">
-          {curso.nombre} · {curso.nombreFlyer}
-        </p>
-        <h2 className="heading mt-3">{curso.lema}</h2>
+        <p className="eyebrow">{curso.nombre}</p>
+        <h2 className="heading mt-3">{curso.nombreFlyer}</h2>
+        <p className="eyebrow">{curso.lema}</p>
         <p className="mt-4 text-neutral-300">
           3 módulos, de lo básico al estudio de grabación: empiezas con el tronco común y te especializas en audio en
           vivo y grabación. Cada módulo incluye horas de prácticas profesionales. {curso.certificado}

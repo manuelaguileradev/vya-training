@@ -66,7 +66,7 @@ export default function Ubicacion() {
           <iframe
             title={`Mapa de ${negocio.nombre} en Google Maps`}
             src={negocio.mapaEmbed}
-            className="h-80 w-full grayscale invert-[0.9] hue-rotate-180 lg:h-full lg:min-h-96"
+            className="h-80 w-full invert-[0.9] hue-rotate-180 lg:h-full lg:min-h-96"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
