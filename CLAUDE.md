@@ -13,9 +13,9 @@ Desarrollador: Manuel Aguilera (estudiante full stack). Háblame en español, di
 Explícame brevemente lo que haces y por qué, porque también estoy aprendiendo.
 
 ## Stack
-- **React + Vite + TypeScript + Tailwind CSS**, con **React Router** para las páginas (en Netlify lo respalda `public/_redirects`). Es el stack que estoy aprendiendo.
+- **React + Vite + TypeScript + Tailwind CSS**, con **React Router** para las páginas (en Cloudflare lo respalda `not_found_handling` en `wrangler.jsonc`). Es el stack que estoy aprendiendo.
 - Sin backend por ahora. Los botones de contacto abren WhatsApp (`https://wa.me/52...`).
-- Deploy previsto: Vercel o Netlify (plan gratis).
+- Deploy: Cloudflare Workers, sirviendo `dist` (configuración en `wrangler.jsonc`).
 - Más adelante (venta extra): formulario de inscripción o de cotización de renta con Supabase.
 
 ## Comandos
