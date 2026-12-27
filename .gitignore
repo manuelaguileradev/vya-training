@@ -2,3 +2,6 @@ node_modules
 dist
 .DS_Store
 *.local
+
+# Capturas de antes y después (solo para comparar)
+capturas/

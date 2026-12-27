@@ -14,12 +14,22 @@ import type { Modulo } from '../data/vya'
 import { CheckIcon, ClockIcon } from './Icons'
 import WhatsAppButton from './WhatsAppButton'
 
-// Componente pequeño solo para esta sección: recibe un módulo por "props" y lo dibuja.
-function ModuloCard({ modulo }: { modulo: Modulo }) {
+// Componente pequeño solo para esta sección: recibe un módulo por "props" y lo dibuja
+// como una parada en la línea de tiempo del curso (los módulos van uno tras otro).
+function ModuloEtapa({ modulo, desde, hasta }: { modulo: Modulo; desde: number; hasta: number }) {
   return (
-    <article className="card flex flex-col transition-shadow hover:shadow-glow-sm">
-      <p className="eyebrow">Módulo {modulo.numero}</p>
-      <h3 className="mt-2 font-display text-4xl tracking-wide text-white">{modulo.titulo}</h3>
+    <li className="relative border-l-2 border-neon/60 pb-2 pl-6 md:border-t-2 md:border-l-0 md:pt-8 md:pb-0 md:pl-0">
+      {/* Punto de la línea de tiempo */}
+      <span
+        aria-hidden="true"
+        className="absolute top-0 -left-[7px] h-3 w-3 rounded-full bg-neon shadow-glow md:-top-[7px] md:left-0"
+      />
+      <p className="rotulo">
+        Meses {desde} a {hasta}
+      </p>
+      <h3 className="mt-1 font-display text-4xl leading-none tracking-wide text-white">
+        <span className="text-neon">Módulo {modulo.numero}.</span> {modulo.titulo}
+      </h3>
 
       <ul className="mt-5 space-y-2">
         {modulo.temas.map((tema) => (
@@ -30,26 +40,30 @@ function ModuloCard({ modulo }: { modulo: Modulo }) {
         ))}
       </ul>
 
-      <p className="mt-5 text-xs font-semibold tracking-widest text-neutral-400 uppercase">Complementarias</p>
-      <p className="mt-1 text-sm text-neutral-300">{modulo.complementarias.join(' · ')}</p>
+      <p className="rotulo mt-5">Complementarias</p>
+      <p className="mt-1 text-sm text-neutral-300">{modulo.complementarias.join(', ')}</p>
 
-      <dl className="mt-auto grid grid-cols-3 gap-2 border-t border-line pt-5 text-center">
+      <dl className="mt-5 flex gap-8">
         <div>
-          <dt className="text-xs text-neutral-400">Prácticas</dt>
-          <dd className="font-display text-2xl text-white">{modulo.practicas} h</dd>
+          <dt className="rotulo">Prácticas</dt>
+          <dd className="font-display text-3xl text-white">{modulo.practicas} h</dd>
         </div>
         <div>
-          <dt className="text-xs text-neutral-400">Duración</dt>
-          <dd className="font-display text-2xl text-white">{modulo.meses} meses</dd>
-        </div>
-        <div>
-          <dt className="text-xs text-neutral-400">Total</dt>
-          <dd className="font-display text-2xl text-neon">{modulo.horasTotales} h</dd>
+          <dt className="rotulo">En total</dt>
+          <dd className="font-display text-3xl text-white">{modulo.horasTotales} h</dd>
         </div>
       </dl>
-    </article>
+    </li>
   )
 }
+
+// Calcula en qué meses cae cada módulo: el 1 va del mes 1 al 8, el 2 del 9 al 14, etc.
+let mesesAcumulados = 0
+const etapas = modulos.map((modulo) => {
+  const desde = mesesAcumulados + 1
+  mesesAcumulados += modulo.meses
+  return { modulo, desde, hasta: mesesAcumulados }
+})
 
 function Precio({ etiqueta, monto }: { etiqueta: string; monto: number }) {
   return (
@@ -64,7 +78,7 @@ function Precio({ etiqueta, monto }: { etiqueta: string; monto: number }) {
 const datosClave = [
   { etiqueta: 'Duración', valor: curso.duracion },
   { etiqueta: 'Grupos', valor: `Máximo ${curso.cupoMaximo} personas` },
-  { etiqueta: 'Certificado', valor: 'CONOCER · SEP' },
+  { etiqueta: 'Certificado', valor: 'CONOCER-SEP' },
   { etiqueta: 'Inicio de clases', valor: fechaInicio ?? 'Pregúntanos' },
 ]
 
@@ -84,19 +98,19 @@ export default function Curso() {
       <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
         {datosClave.map((dato) => (
           <div key={dato.etiqueta} className="bg-ink-soft p-5">
-            <dt className="text-xs font-semibold tracking-widest text-neutral-400 uppercase">{dato.etiqueta}</dt>
+            <dt className="rotulo">{dato.etiqueta}</dt>
             <dd className="mt-1 font-display text-2xl tracking-wide text-white md:text-3xl">{dato.valor}</dd>
           </div>
         ))}
       </dl>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {modulos.map((modulo) => (
-          <ModuloCard key={modulo.numero} modulo={modulo} />
+      <ol className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+        {etapas.map(({ modulo, desde, hasta }) => (
+          <ModuloEtapa key={modulo.numero} modulo={modulo} desde={desde} hasta={hasta} />
         ))}
-      </div>
+      </ol>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-16 grid gap-6 lg:grid-cols-2">
         <div className="card">
           <h3 className="flex items-center gap-2 font-display text-3xl tracking-wide text-white">
             <ClockIcon className="h-6 w-6 text-neon" /> Horarios disponibles
@@ -114,7 +128,7 @@ export default function Curso() {
 
         <div className="card relative overflow-hidden border-neon/50 shadow-glow-sm">
           <div aria-hidden="true" className="absolute -top-20 -right-20 h-56 w-56 rounded-full bg-neon/20 blur-3xl" />
-          <span className="relative inline-block rounded-full bg-neon px-3 py-1 text-xs font-bold tracking-widest text-white uppercase">
+          <span className="relative inline-block rounded-full bg-neon px-3 py-1 text-sm font-bold text-white">
             Promoción
           </span>
           <div className="relative mt-5 grid gap-6 sm:grid-cols-2">

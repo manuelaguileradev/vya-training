@@ -19,7 +19,7 @@ export default function Extras({ servicios }: { servicios: Servicio[] }) {
               rel="noopener noreferrer"
               className="mt-5 self-start font-semibold text-neon underline-offset-4 hover:underline"
             >
-              Pregunta por WhatsApp →
+              Pregunta por WhatsApp
             </a>
           </article>
         ))}

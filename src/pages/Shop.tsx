@@ -1,3 +1,5 @@
+import GarantiaShop from '../components/GarantiaShop'
+import InstalacionShop from '../components/InstalacionShop'
 import Logo from '../components/Logo'
 import OfertaShop from '../components/OfertaShop'
 import Portada from '../components/Portada'
@@ -32,6 +34,8 @@ export default function Shop() {
       </Portada>
       <OfertaShop />
       <ProcesoShop />
+      <InstalacionShop />
+      <GarantiaShop />
     </>
   )
 }

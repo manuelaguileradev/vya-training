@@ -8,10 +8,8 @@ export default function ProcesoShop() {
       <div className="section">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
           <div>
-            <p className="eyebrow">Asesoría gratuita · {shop.asesoria.modalidades}</p>
-            <h2 className="heading mt-3">
-              Primero te asesoramos, <span className="text-neon text-glow">luego compras</span>
-            </h2>
+            <p className="eyebrow">Asesoría gratuita, {shop.asesoria.modalidades.toLowerCase()}</p>
+            <h2 className="heading mt-3">Primero te asesoramos, luego compras</h2>
           </div>
           <p className="text-lg text-neutral-300">{shop.asesoria.porque}</p>
         </div>

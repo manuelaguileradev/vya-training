@@ -18,9 +18,7 @@ export default function Renta() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-end">
         <div>
           <p className="eyebrow">Renta de equipo audiovisual</p>
-          <h2 className="heading mt-3">
-            Eventos que se ven <span className="text-neon text-glow">y se escuchan increíbles</span>
-          </h2>
+          <h2 className="heading mt-3">Eventos que se ven y se escuchan increíbles</h2>
         </div>
         <p className="text-neutral-300">
           {renta.descripcion} <strong className="text-white">{renta.incluye}.</strong>
@@ -45,7 +43,7 @@ export default function Renta() {
       <div className="mt-8 flex flex-col items-start justify-between gap-6 rounded-2xl border border-neon/50 bg-gradient-to-r from-neon/20 via-ink-soft to-ink-soft p-6 md:flex-row md:items-center md:p-8">
         <div>
           <p className="font-display text-4xl tracking-wide text-white">{renta.lema}</p>
-          <p className="mt-2 text-sm text-neutral-300">Ideal para: {renta.eventos.join(' · ')}</p>
+          <p className="mt-2 text-sm text-neutral-300">Ideal para: {renta.eventos.join(', ')}</p>
         </div>
         <WhatsAppButton numero={negocio.whatsapp.renta} mensaje={mensajes.renta} className="shrink-0">
           Cotiza ahora

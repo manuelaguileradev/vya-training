@@ -51,8 +51,14 @@
     @apply mx-auto max-w-6xl px-5 py-20 md:py-28;
   }
 
+  /* Etiqueta corta sobre un título: en minúsculas normales, sin letras espaciadas. */
   .eyebrow {
-    @apply text-sm font-semibold tracking-[0.2em] text-neon uppercase;
+    @apply text-base font-semibold text-neon;
+  }
+
+  /* Rótulo de un dato (Duración, Prácticas...): discreto para que destaque el valor. */
+  .rotulo {
+    @apply text-sm text-neutral-400;
   }
 
   .heading {

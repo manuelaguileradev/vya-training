@@ -37,9 +37,7 @@ function Panel({ division }: { division: Division }) {
           }
         />
         {principal && <SelloAvales />}
-        <p className={`text-xs font-semibold text-neon uppercase md:text-sm md:tracking-widest ${principal ? 'mt-4' : ''}`}>
-          {division.etiqueta}
-        </p>
+        <p className={`text-sm font-semibold text-neon md:text-base ${principal ? 'mt-4' : ''}`}>{division.etiqueta}</p>
         <h2
           className={`mt-1 font-display leading-none tracking-wide text-white ${
             // En celular, los paneles laterales solo muestran el logo, que ya trae el nombre.
@@ -58,7 +56,7 @@ function Panel({ division }: { division: Division }) {
               : 'border border-neon px-4 py-2 text-sm text-white group-hover:bg-neon'
           }`}
         >
-          {division.accion} →
+          {division.accion}
         </span>
       </div>
     </Link>

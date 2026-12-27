@@ -5,9 +5,7 @@ export default function OfertaShop() {
   return (
     <section className="section">
       <p className="eyebrow">Qué encuentras</p>
-      <h2 className="heading mt-3">
-        Equipo para tocar, grabar <span className="text-neon text-glow">y transmitir</span>
-      </h2>
+      <h2 className="heading mt-3">Equipo para tocar, grabar y transmitir</h2>
 
       <ul className="mt-12 grid gap-6 md:grid-cols-3">
         {shop.oferta.map((item) => (

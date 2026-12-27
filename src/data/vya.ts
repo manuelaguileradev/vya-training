@@ -42,6 +42,7 @@ export const mensajes = {
   renta: 'Hola VYA Show, quiero cotizar renta de equipo para mi evento.',
   sala: 'Hola VYA Show, quiero información sobre la sala de ensayos.',
   shop: 'Hola VYA Shop, me gustaría recibir asesoría gratuita para elegir equipo.',
+  instalacion: 'Hola VYA Shop, quiero información para el proyecto o la instalación de mi estudio.',
 }
 
 /** Lo que enseña VYA Training. Se usa en el Hero y en la página de Training. */
@@ -102,6 +103,9 @@ export const avales = [
   { siglas: 'CONOCER', nombre: 'Centro Evaluador', detalle: 'CE0161-ECE089-12' },
   { siglas: 'STPS', nombre: 'Agente Capacitador Externo', detalle: 'VTR 120321EQ0-0013' },
 ]
+
+/** "SEP, CONOCER y STPS": las siglas en una frase, para textos cortos. */
+export const listaAvales = new Intl.ListFormat('es', { type: 'conjunction' }).format(avales.map((a) => a.siglas))
 
 /** Enlaces a las páginas del sitio (menú y pie de página). */
 export const navegacion = [
@@ -181,7 +185,7 @@ export const curso = {
   lema: '¡Aprende de verdad, trabaja como profesional!',
   duracion: '1 año 8 meses',
   cupoMaximo: 6,
-  certificado: 'Al terminar recibes un certificado con validez oficial de CONOCER · SEP.',
+  certificado: 'Al terminar recibes un certificado con validez oficial de CONOCER-SEP.',
 }
 
 export interface Modulo {
@@ -389,9 +393,31 @@ export const shop = {
     },
     {
       titulo: 'Instalación y soporte',
-      texto: 'Integramos el equipo a tu proyecto o coordinamos la instalación, según lo que acordemos.',
+      texto: 'Lo instalamos todo nosotros o te entregamos el proyecto para que lo instales con tu equipo de trabajo.',
     },
   ],
+  instalacion: {
+    cobertura: 'Atendemos principalmente el sureste del país.',
+    opciones: [
+      {
+        titulo: 'Lo instalamos nosotros',
+        texto: 'Nos encargamos de todo y te dejamos el espacio funcionando.',
+        incluye: ['Proyecto y plano', 'Equipo', 'Cableado y canaletas', 'Instalación completa'],
+      },
+      {
+        titulo: 'Proyecto y equipo',
+        texto: 'Diseñamos el proyecto y te vendemos el equipo. La instalación corre por tu cuenta.',
+        incluye: ['Proyecto y plano', 'Equipo'],
+      },
+    ],
+  },
+  garantia: {
+    plazos: [
+      { tiempo: '3 meses', texto: 'Garantía general, directo con la tienda.' },
+      { tiempo: 'Hasta 1 año', texto: 'En algunas marcas, con el fabricante y a través de nosotros.' },
+    ],
+    nota: 'La garantía depende de la marca. Antes de comprar te decimos cuál aplica a tu equipo.',
+  },
 }
 
 // --- Otros servicios ---

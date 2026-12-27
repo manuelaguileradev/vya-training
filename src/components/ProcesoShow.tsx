@@ -8,19 +8,17 @@ export default function ProcesoShow() {
         <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
           <div>
             <p className="eyebrow">Te acompañamos de principio a fin</p>
-            <h2 className="heading mt-3">
-              Del lugar vacío <span className="text-neon text-glow">al show en marcha</span>
-            </h2>
+            <h2 className="heading mt-3">Del lugar vacío al show en marcha</h2>
           </div>
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
             <div className="bg-ink p-5">
-              <dt className="text-xs font-semibold tracking-widest text-neutral-400 uppercase">Desde</dt>
+              <dt className="rotulo">Desde</dt>
               <dd className="mt-1 font-display text-2xl tracking-wide text-white md:text-3xl">
                 {show.capacidad.desde}
               </dd>
             </div>
             <div className="bg-ink p-5">
-              <dt className="text-xs font-semibold tracking-widest text-neutral-400 uppercase">Hasta</dt>
+              <dt className="rotulo">Hasta</dt>
               <dd className="mt-1 font-display text-2xl tracking-wide text-neon md:text-3xl">{show.capacidad.hasta}</dd>
             </div>
           </dl>

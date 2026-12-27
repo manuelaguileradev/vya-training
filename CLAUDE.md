@@ -61,7 +61,7 @@ Explícame brevemente lo que haces y por qué, porque también estoy aprendiendo
 2. **Certificación EC1202** (Operación de estudios de grabación y transmisión, nombre confirmado), aval SEP/CONOCER. "Certifícate en solo 2 días": avala tu experiencia, abre más oportunidades y dale validez a tu talento.
 3. **Renta de equipo (VYA Show, confirmado por Ceci, dic. 2026):** audio, video, iluminación y backline para artistas, eventos sociales y audiovisuales en Xalapa, Veracruz y alrededores. Desde un café o bar hasta conciertos de 10,000 personas. Hace scouting en el lugar, traslado, montaje y operación con su propio personal (ingenieros de audio, iluminación y video). Tiene paquetes por aforo (no se publican por ahora) y cotizaciones a la medida. El equipo sale de su rider 2026 (Manuel lo tiene; no está en `referencias/`). Decidido con Ceci: solo una selección de lo más relevante, sin fotos por ahora y sin paquetes. La pantalla LED es de 6 × 3 m. El correo de Gmail del rider NO se publica. Lema: "Tu evento, nuestro compromiso". Botón "Cotiza ahora" (WhatsApp de renta).
 4. **Sala de ensayos** (no hay precios publicados).
-5. **Venta de equipo (VYA Shop, confirmado por Ceci, dic. 2026):** instrumentos musicales y audio profesional. Asesoría gratuita antes de comprar, en persona o por WhatsApp, para evitar errores de selección y problemas de garantía. También asesoría integral e instalación para estudios de grabación, televisión y radio. Proceso: pedir asesoría → recomendaciones → compra informada → instalación y soporte. Aún sin catálogo de productos.
+5. **Venta de equipo (VYA Shop, confirmado por Ceci, dic. 2026):** instrumentos musicales y audio profesional. Asesoría gratuita antes de comprar, en persona o por WhatsApp, para evitar errores de selección y problemas de garantía. También asesoría integral e instalación para estudios de grabación, televisión y radio. Proceso: pedir asesoría → recomendaciones → compra informada → instalación y soporte. Instalación: la hacen ellos completa (cableado, canaletas, todo) o venden solo el proyecto (plano) junto con el equipo; atienden normalmente el sureste del país. Garantía según la marca: en general 3 meses directo con la tienda y hasta 1 año con el fabricante en algunas marcas, a través de VYA. Aún sin catálogo de productos.
 
 ### Reseñas reales de Google (usar tal cual)
 - Carlos Pérez: "El único lugar que hay para aprender audio profesional con gente que realmente sabe, también tienen equipo en renta."
@@ -73,7 +73,7 @@ Una página por archivo en `src/pages/`. `Layout.tsx` pone en todas el Header, l
 - **Inicio (`/`):** Hero con 3 paneles clicables (Show a la izquierda, Training al centro y destacado, Shop a la derecha), avales, curso, certificación, renta, sala de ensayos y venta, reseñas.
 - **Training (`/training`):** portada "Aprende audio profesional con validez oficial", avales, por qué VYA, oferta educativa, curso (módulos, horarios y precios), campo laboral e inscripción, certificación EC1202 y reseñas.
 - **Show (`/show`):** portada, renta de equipo con CTA "Cotiza ahora", proceso (scouting a operación) con capacidad, selección del equipo por categoría y sala de ensayos.
-- **Shop (`/shop`):** portada con asesoría gratuita, qué vende (instrumentos, audio profesional, proyectos e instalación) y proceso de asesoría en 4 pasos; falta el catálogo.
+- **Shop (`/shop`):** portada con asesoría gratuita, qué vende (instrumentos, audio profesional, proyectos e instalación) y proceso de asesoría en 4 pasos, opciones de instalación y garantías; falta el catálogo.
 
 ## Reglas de código
 - Un componente de React por sección en `src/components/` (Hero.tsx, Curso.tsx, etc.).
@@ -88,7 +88,7 @@ Una página por archivo en `src/pages/`. `Layout.tsx` pone en todas el Header, l
 - Logos: los tres usan el rosa del sitio (#ff2d95) por decisión nuestra, para que resalten sobre el negro. Training llegó en blanco y negro; Show y Shop, en magenta más oscuro (aprox. #b80070 y #c80088). Confirmar con Ceci el color oficial. Show llegó en JPG: pedir el original en vector. ¿Hay un logo general de VYA? (el Inicio usa el de Training).
 - Precios de sala de ensayos.
 - VYA Training: Producción Musical y Producción de Música Electrónica solo se mencionan (sin temario, duración ni precio) hasta que Ceci actualice el temario y saque nueva convocatoria. Las descripciones cortas de cada programa las redacté yo: validarlas.
-- VYA Shop: productos del catálogo (marcas, fotos) y número de WhatsApp (por ahora usa el de cursos). Las descripciones cortas de "Qué encuentras" las redacté yo: validarlas.
+- VYA Shop: productos del catálogo (marcas, fotos) y número de WhatsApp (por ahora usa el de cursos). Las descripciones cortas de "Qué encuentras" las redacté yo: validarlas. Ceci no ha dicho si hay política de cambios y devoluciones.
 - Definir qué contenido del Inicio se pasa a las otras páginas o se elimina (por ahora está repetido a propósito).
 - ¿Dominio propio? (p. ej. vyatraining.com.mx)
 - Las imágenes de `referencias/` son flyers con texto, no fotos reutilizables: el sitio usa por ahora solo gráficos (logos, brillos e íconos). Faltan fotos del estudio, clases y eventos.

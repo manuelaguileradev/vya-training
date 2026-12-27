@@ -19,9 +19,7 @@ export default function Footer() {
               <p className="text-xs text-neutral-400">{negocio.subtitulo}</p>
             </div>
           </div>
-          <p className="mt-4 text-sm text-neutral-400">
-            {avales.map((a) => `${a.siglas} ${a.detalle}`).join(' · ')}
-          </p>
+          <p className="mt-4 text-sm text-neutral-400">{avales.map((a) => `${a.siglas} ${a.detalle}`).join(' · ')}</p>
         </div>
 
         <nav aria-label="Pie de página">
@@ -70,7 +68,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="border-t border-line px-5 py-5 text-center text-xs text-neutral-500">
-        © {new Date().getFullYear()} {negocio.nombre} · {negocio.ciudad}
+        © {new Date().getFullYear()} {negocio.nombre}, {negocio.ciudad}
       </p>
     </footer>
   )

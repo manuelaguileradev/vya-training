@@ -24,7 +24,7 @@ export default function Ubicacion() {
                 rel="noopener noreferrer"
                 className="mt-2 block text-sm font-semibold text-neon hover:underline"
               >
-                Cómo llegar →
+                Cómo llegar
               </a>
             </address>
           </div>
