@@ -14,9 +14,9 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Link to="/" className="flex items-center gap-3" onClick={cerrar}>
-          <Logo division={division.id} className="h-12 w-12" />
-          <span className="font-display text-2xl tracking-wide text-white">{negocio.nombre}</span>
+        <Link to="/" onClick={cerrar}>
+          <Logo division={division.id} className="h-12 w-12" alt={`${negocio.nombre}, ir al inicio`} />
+          
         </Link>
 
         <nav aria-label="Principal" className="hidden md:block">
